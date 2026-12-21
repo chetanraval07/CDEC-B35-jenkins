@@ -9,9 +9,11 @@ pipeline {
         }
         stage ('BUILD-STAGE') {
             steps {
-                sh '''cd backend
-mvn clean package -DskipTests'''
-                echo "BUILD SUCCESS"
+                dir('backend') {
+                    sh 'java -version'
+                    sh 'mvn -version'
+                    sh 'mvn clean package -DskipTests'
+                }
             }
         }
         stage ('TEST-STAGE') {
