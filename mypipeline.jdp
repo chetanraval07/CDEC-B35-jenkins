@@ -1,8 +1,9 @@
 pipeline {
     agent any
     stages {
-        stage ('PULL-1-STAGE') {
+        stage ('PULL-STAGE') {
             steps {
+                git 'https://github.com/chetanraval07/CDEC-B35-jenkins.git'
                 echo 'PULL SUCCESS'
             }
         }
