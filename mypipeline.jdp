@@ -29,7 +29,7 @@ pipeline {
                         -Dsonar.projectKey=student-app \
                         -Dsonar.projectName=student-app \
                         -Dsonar.host.url=http://13.234.69.151:9000 \
-                        -Dsonar.token=$SONAR_TOKEN
+                        -Dsonar.token=sqp_6fb64346e8a3f98af8dc95d0ef553d6abdfe9f6c
                     '''
 
                     echo 'TEST SUCCESS'
