@@ -25,7 +25,7 @@ pipeline {
             }
         }
 
-        stage('TEST') {
+        stage('SonarQube-TEST') {
             steps {
                 withSonarQubeEnv(
                     installationName: 'sonarqube',
