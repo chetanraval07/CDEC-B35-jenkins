@@ -54,11 +54,21 @@ pipeline {
                 echo 'QUALITY-PASSED'
             }
         }
-
-        stage('DEPLOY-STAGE') {
+        stage('STORE-ARTIFACT') {
             steps {
-                echo 'DEPLOY SUCCESS'
+                sh '''
+aws s3 cp backend/target/student-registration-backend-0.0.1-SNAPSHOT.jar \
+s3://my-jenkins-bucxx-cdec-b35/student-app.jar
+'''
             }
         }
+        stage ('RELEASE-PROCCESS') {
+	   steps {
+	       timeout(time: 30, unit: 'MINUTES') {
+                    input message: 'Approval is required. Shall we proceed?, OK : "Approve"'
+	   
+	       }
+	   }
+	 }
     }
 }
